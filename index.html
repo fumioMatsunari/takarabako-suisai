@@ -27,23 +27,23 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 6px;
+    gap: 2px;
     background-color: #fdfbf7;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
     cursor: pointer;
-    padding: 10px 8px;
+    padding: 8px 8px;
   }
 
-  /* 基準サイズ（PC・スマホ共通のベース） */
+  /* PC基準レイアウト */
   #top-stage {
     width: 96vw;
     max-width: 480px;
-    height: 48vh;
-    height: 48dvh;
+    height: 44vh;
+    height: 44dvh;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    margin-bottom: -76px;
+    margin-bottom: -88px;
     z-index: 2;
     pointer-events: none;
   }
@@ -72,9 +72,9 @@
 
   #chest-stage {
     width: 88vw;
-    max-width: 380px;
-    height: 36vh;
-    height: 36dvh;
+    max-width: 456px;
+    height: 41vh;
+    height: 41dvh;
     position: relative;
     display: flex;
     justify-content: center;
@@ -85,44 +85,40 @@
     pointer-events: none;
   }
 
-  /* PC調整：上側は現状維持、下側（宝箱）を約20%拡大 */
-  @media (min-width: 769px) {
-    #top-stage {
-      max-width: 480px;
-      height: 46vh;
-      height: 46dvh;
-      margin-bottom: -92px;
-    }
-
-    #chest-stage {
-      max-width: 456px;
-      height: 43vh;
-      height: 43dvh;
-    }
-  }
-
-  /* スマホ調整：上側・下側ともに約10%拡大 */
+  /* スマホ調整 */
   @media (max-width: 768px) {
+    body {
+      justify-content: center;
+      padding: 6px 8px;
+      gap: 0;
+    }
+
     #top-stage {
-      width: 98vw;
-      max-width: 520px;
-      height: 52.8vh;
-      height: 52.8dvh;
-      margin-bottom: -84px;
+      width: 92vw;
+      max-width: 420px;
+      height: 36dvh;
+      margin-bottom: -64px;
     }
 
     #chest-stage {
-      width: 94vw;
-      max-width: 418px;
-      height: 39.6vh;
-      height: 39.6dvh;
+      width: 86vw;
+      max-width: 380px;
+      height: 32dvh;
+    }
+
+    #label {
+      margin-top: -6px;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      min-height: 2.2rem;
     }
   }
 
+  /* 宝箱の内側：中央下部の空きが出ないよう高さ・位置を調整 */
   .chest-inside {
     position: absolute;
+    top: 18%;
     width: 56%;
-    height: 56%;
+    height: 68%;
     background: linear-gradient(180deg, #5c3a21 0%, #8c5832 60%, #a66c41 100%);
     border: 5px solid #d4a359;
     border-radius: 14px 14px 8px 8px;
@@ -197,7 +193,7 @@
     color: #5c4d3c;
     min-height: 2.8rem;
     line-height: 1.3;
-    margin-top: 4px;
+    margin-top: 2px;
     text-align: center;
     z-index: 3;
     pointer-events: none;
