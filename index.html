@@ -27,22 +27,23 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     background-color: #fdfbf7;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
     cursor: pointer;
-    padding: 15px 12px;
+    padding: 10px 8px;
   }
 
+  /* 基準サイズ（PC・スマホ共通のベース） */
   #top-stage {
-    width: 85vw;
-    max-width: 360px;
-    height: 38vh;
-    height: 38dvh;
+    width: 96vw;
+    max-width: 480px;
+    height: 48vh;
+    height: 48dvh;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    margin-bottom: -52px;
+    margin-bottom: -76px;
     z-index: 2;
     pointer-events: none;
   }
@@ -53,23 +54,27 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    animation: pop 0.5s ease-out forwards;
+    animation: popBounce 0.55s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
   }
 
   .item-pop img {
-    width: 85%;
-    height: 85%;
+    width: 96%;
+    height: 96%;
     object-fit: contain;
     mix-blend-mode: multiply;
-    transition: filter 0.4s ease;
+    transition: filter 0.35s ease, transform 0.35s ease;
     -webkit-user-drag: none;
   }
 
+  .item-pop.changed img {
+    transform: scale(1.08);
+  }
+
   #chest-stage {
-    width: 72vw;
-    max-width: 280px;
-    height: 30vh;
-    height: 30dvh;
+    width: 88vw;
+    max-width: 380px;
+    height: 36vh;
+    height: 36dvh;
     position: relative;
     display: flex;
     justify-content: center;
@@ -80,10 +85,44 @@
     pointer-events: none;
   }
 
+  /* PC調整：上側は現状維持、下側（宝箱）を約20%拡大 */
+  @media (min-width: 769px) {
+    #top-stage {
+      max-width: 480px;
+      height: 46vh;
+      height: 46dvh;
+      margin-bottom: -92px;
+    }
+
+    #chest-stage {
+      max-width: 456px;
+      height: 43vh;
+      height: 43dvh;
+    }
+  }
+
+  /* スマホ調整：上側・下側ともに約10%拡大 */
+  @media (max-width: 768px) {
+    #top-stage {
+      width: 98vw;
+      max-width: 520px;
+      height: 52.8vh;
+      height: 52.8dvh;
+      margin-bottom: -84px;
+    }
+
+    #chest-stage {
+      width: 94vw;
+      max-width: 418px;
+      height: 39.6vh;
+      height: 39.6dvh;
+    }
+  }
+
   .chest-inside {
     position: absolute;
-    width: 52%;
-    height: 54%;
+    width: 56%;
+    height: 56%;
     background: linear-gradient(180deg, #5c3a21 0%, #8c5832 60%, #a66c41 100%);
     border: 5px solid #d4a359;
     border-radius: 14px 14px 8px 8px;
@@ -103,8 +142,8 @@
     left: 10%;
     width: 80%;
     height: 85%;
-    background: radial-gradient(circle, rgba(255, 235, 130, 0.9) 0%, rgba(255, 210, 80, 0.3) 50%, rgba(255, 210, 80, 0) 75%);
-    animation: pulse 2s infinite alternate;
+    background: radial-gradient(circle, rgba(255, 235, 130, 0.95) 0%, rgba(255, 210, 80, 0.35) 50%, rgba(255, 210, 80, 0) 75%);
+    animation: pulse 1.8s infinite alternate;
   }
 
   .chest-half {
@@ -113,7 +152,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
     transform-style: preserve-3d;
     -webkit-transform-style: preserve-3d;
     backface-visibility: visible;
@@ -143,35 +182,36 @@
   }
 
   #chest-stage.open .chest-left {
-    transform: rotateY(-42deg) translateX(-18%);
-    -webkit-transform: rotateY(-42deg) translateX(-18%);
+    transform: rotateY(-46deg) translateX(-20%);
+    -webkit-transform: rotateY(-46deg) translateX(-20%);
   }
 
   #chest-stage.open .chest-right {
-    transform: rotateY(42deg) translateX(18%);
-    -webkit-transform: rotateY(42deg) translateX(18%);
+    transform: rotateY(46deg) translateX(20%);
+    -webkit-transform: rotateY(46deg) translateX(20%);
   }
 
   #label {
-    font-size: clamp(1.4rem, 5vw, 1.8rem);
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
     font-weight: bold;
     color: #5c4d3c;
-    min-height: 2.5rem;
+    min-height: 2.8rem;
     line-height: 1.3;
-    margin-top: 8px;
+    margin-top: 4px;
     text-align: center;
     z-index: 3;
     pointer-events: none;
   }
 
-  @keyframes pop {
-    0% { transform: translateY(100px) scale(0.2); opacity: 0; }
+  @keyframes popBounce {
+    0% { transform: translateY(130px) scale(0.15); opacity: 0; }
+    70% { transform: translateY(-10px) scale(1.06); opacity: 1; }
     100% { transform: translateY(0) scale(1); opacity: 1; }
   }
 
   @keyframes pulse {
     0% { opacity: 0.7; transform: scale(0.95); }
-    100% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1.1); }
   }
 </style>
 </head>
@@ -195,18 +235,17 @@ let lastIndex = -1;
 let lastActionTime = 0;
 
 const items = [
-  { name: "りんご", hue: "hue-rotate(110deg) saturate(1.3)", img: "ringo.png" },
-  { name: "ケーキ", hue: "hue-rotate(210deg) saturate(1.2)", img: "cake.png" },
+  { name: "りんご", hue: "hue-rotate(110deg) saturate(1.4)", img: "ringo.png" },
+  { name: "ケーキ", hue: "hue-rotate(210deg) saturate(1.3)", img: "cake.png" },
   { name: "ねこちゃん", hue: "hue-rotate(180deg) brightness(0.95)", img: "neko.png" },
-  { name: "おほしさま", hue: "hue-rotate(280deg) saturate(1.4)", img: "hoshi.png" },
-  { name: "ばなな", hue: "hue-rotate(65deg) saturate(1.3)", img: "banana.png" },
-  { name: "わんちゃん", hue: "hue-rotate(150deg) saturate(1.2)", img: "inu.png" },
-  { name: "ちょうちょ", hue: "hue-rotate(140deg) saturate(1.4)", img: "chocho.png" },
-  { name: "にわとり", hue: "hue-rotate(45deg) saturate(1.3)", img: "niwatori.png" },
-  { name: "カラーボール", hue: "hue-rotate(160deg) saturate(1.3)", img: "ball.png" }
+  { name: "おほしさま", hue: "hue-rotate(280deg) saturate(1.5)", img: "hoshi.png" },
+  { name: "ばなな", hue: "hue-rotate(65deg) saturate(1.4)", img: "banana.png" },
+  { name: "わんちゃん", hue: "hue-rotate(150deg) saturate(1.3)", img: "inu.png" },
+  { name: "ちょうちょ", hue: "hue-rotate(140deg) saturate(1.5)", img: "chocho.png" },
+  { name: "にわとり", hue: "hue-rotate(45deg) saturate(1.4)", img: "niwatori.png" },
+  { name: "カラーボール", hue: "hue-rotate(160deg) saturate(1.4)", img: "ball.png" }
 ];
 
-// 画像を事前読み込みしてスマホ表示時のチラつきを軽減
 items.forEach(item => {
   const preImg = new Image();
   preImg.src = item.img;
@@ -216,7 +255,6 @@ chestPreImg.src = "chest.png";
 
 function handleTap() {
   const now = Date.now();
-  // 連打・二重発火防止（220ms以内の連続タップを無視）
   if (now - lastActionTime < 220) return;
   lastActionTime = now;
 
@@ -233,10 +271,10 @@ function handleTap() {
     label.textContent = currentItem.name;
     state = 1;
   } else if (state === 1) {
+    const activeWrap = document.getElementById('active');
     const activeImg = document.querySelector('#active img');
-    if (activeImg) {
-      activeImg.style.filter = currentItem.hue;
-    }
+    if (activeWrap) activeWrap.classList.add('changed');
+    if (activeImg) activeImg.style.filter = currentItem.hue;
     label.textContent = currentItem.name + '（いろがかわった！）';
     state = 2;
   } else {
